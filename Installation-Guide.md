@@ -2,6 +2,9 @@
 
 This guide covers installing **RosetteOS** onto your device from stock CrealityOS using the standard USB OTA update method.
 
+> [!WARNING]
+> **Destructive Operation**: Installing RosetteOS is a destructive operation that will overwrite existing CrealityOS data and configurations. If you have custom macros, G-code files, or timelapses stored on the printer, back them up before proceeding. Returning to factory stock firmware requires a full bare-metal reflash as described in **[Recovery & Unbricking](Recovery-and-Unbricking)**.
+
 > [!NOTE]
 > * **Existing RosetteOS users**: If your printer is already running RosetteOS, do not follow this guide. Follow **[Updating Firmware](Updating-Firmware)** to install atomic updates via SWUpdate (`.swu`).
 > * **Unbricking & Recovery**: If your device is bricked, will not boot into stock CrealityOS, or has a damaged partition table, follow the **[Recovery & Unbricking](Recovery-and-Unbricking)** guide to restore your device via the Ingenic USB Cloner tool.
@@ -12,9 +15,8 @@ This guide covers installing **RosetteOS** onto your device from stock CrealityO
 
 The Stock USB OTA method packages RosetteOS into Creality's native container format (`.img`). It allows a **zero-disassembly, single-USB installation** directly from the stock touchscreen interface.
 
-* **Non-Destructive Dual-Slot Design**: Installs RosetteOS into **Slot 2 (B)** (`kernel2`, `rootfs2`, `rtos2`) while keeping your factory stock CrealityOS system completely untouched in **Slot 1 (A)**.
-* **Storage Isolation**: Persistent RosetteOS data is strictly namespaced under `/usr/data/rosetteos/`.
-* **Zero Disassembly**: Does not require opening the printer, pressing internal buttons, or using specialized cables.
+* **Full Firmware Replacement**: Installs the complete RosetteOS stack (Linux 6.6 kernel, Buildroot rootfs, upstream Klipper, Moonraker, and GuppyScreen), replacing Creality's software stack.
+* **Zero Disassembly**: Does not require opening the printer or using internal hardware buttons.
 
 ---
 
@@ -47,29 +49,20 @@ The Stock USB OTA method packages RosetteOS into Creality's native container for
 4. **Select Firmware**:
    - The screen will detect the `.img` file located on your USB drive. Select it and tap **Update Now**.
 5. **Flashing & Reboot**:
-   - The stock updater will unpack and verify the container, write RosetteOS to Slot 2, set the boot marker to `ota:kernel2`, and automatically reboot.
+   - The stock updater will unpack and verify the container, write RosetteOS to the flash partitions, configure the bootloader, and automatically reboot.
 6. **First Boot Initialization**:
    - The screen will display the RosetteOS Linux 6.6 boot splash and launch **GuppyScreen**.
    - On this first boot, RosetteOS seeds `/usr/data/rosetteos/` and automatically starts Klipper, Moonraker, and web services.
 
 ---
 
-## 3. Dual-Slot Safety & Returning to Stock
+## 3. Reverting to Factory Stock Firmware
 
-Because stock CrealityOS remains untouched on Slot 1, you can safely revert back to factory firmware at any time:
+Because installing RosetteOS overwrites Creality data and system state, reverting back to factory stock CrealityOS cannot be done with a simple software toggle.
 
-### Reverting to Stock CrealityOS
-Connect to the printer via SSH and point the boot marker back to Slot 1:
-```bash
-echo -n "ota:kernel" > /dev/mmcblk0p1 && sync && reboot
-```
-The printer will reboot cleanly back into stock CrealityOS.
-
-### Returning to RosetteOS
-To switch back to RosetteOS from stock CrealityOS:
-```bash
-echo -n "ota:kernel2" > /dev/mmcblk0p1 && sync && reboot
-```
+To return to factory stock CrealityOS:
+* You must perform a complete bare-metal restore using the Ingenic USB Cloner tool in Mask-ROM mode with stock firmware recovery packages.
+* See the full instructions in **[Recovery & Unbricking](Recovery-and-Unbricking)**.
 
 ---
 
