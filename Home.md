@@ -14,7 +14,7 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
   * **Dedicated Bed Mesh Levelling**: Upstream CR-Touch / BLTouch (`[bltouch]`) provides standard Z homing and 9×9 bicubic bed mesh levelling (`[bed_mesh]`), with adaptive meshing support.
   * **Hardware-Backed Power-Loss Recovery**: `[nebulaos_power_loss_recovery]` and `[nebulaos_plr_journal]`, backed directly by Linux 6.6's in-tree `at24` / `nvmem` kernel driver writing to onboard I2C EEPROM (`/sys/bus/i2c/devices/2-0050/eeprom`).
   * **MCU Die Temperature Monitoring**: `[temperature_sensor mcu_temp]` using `nebulaos_temperature_mcu` with calibration curves for the GD32F303 Cortex-M4 MCU.
-  * **Resonance Testing & Input Shaping**: Onboard SPI ADXL345 accelerometer via Linux host MCU (`[mcu rpi]`), with shaper persistence (`[calibrate_shaper_config]`) and macro shell execution (`[gcode_shell_command]`).
+  * **Resonance Testing & Input Shaping**: USB-C SPI ADXL345 accelerometer via Linux host MCU (`[mcu rpi]`), with shaper persistence (`[calibrate_shaper_config]`) and macro shell execution (`[gcode_shell_command]`).
   * **GuppyScreen & Platform Safety**: Dynamic TMC driver management (`[tmcstatus]`, `[guppy_config_helper]`, `[guppy_module_loader]`), macro virtual pins (`[virtual_pins]`), and host API preflight verification (`[nebulaos_compat]`).
 * **GuppyScreen UI**: A high-performance, responsive LVGL-based touchscreen interface tailored for the Nebula Pad display and touch digitizer.
 * **Modular Multi-Printer Architecture**: Designed to support all 3D printers compatible with the Creality Nebula Smart Kit (Ender-3 V3 KE, Ender-3 V3 SE, Ender-3 V2, Ender-3 V2 Neo, Ender-3 S1, CR-10 SE, etc.).
@@ -33,7 +33,7 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 ### ⚙️ [Hardware & Calibration](Supported-Hardware)
 * **[Supported Hardware](Supported-Hardware)** — Detailed specifications of the Creality Nebula Pad (Ingenic SoC, LCD, touchscreen controller, I/O ports).
 * **[Printer Profiles](Printer-Profiles)** — Profiles for Ender-3 V3 KE, Ender-3 V3 SE, Ender-3 V2, and more.
-* **[Probing & Calibration](Probing-and-Calibration)** — Calibrating PRtouch loadcells, autonomous Z-offset, bed mesh, and input shaping (ADXL345).
+* **[Probing & Calibration](Probing-and-Calibration)** — Calibrating HX711 strain-gauge loadcells, autonomous Z-offset, CR-Touch bed mesh levelling, and input shaping (ADXL345).
 
 ### 🖥️ [Software Stack](System-Architecture)
 * **[System Architecture](System-Architecture)** — Deep dive into the OS stack: U-Boot, Linux 6.6, Buildroot, Klipper, Moonraker, and services.
