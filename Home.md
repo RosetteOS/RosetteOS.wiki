@@ -19,10 +19,6 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 * **GuppyScreen UI**: A high-performance, responsive LVGL-based touchscreen interface tailored for the Nebula Pad display and touch digitizer.
 * **Modular Multi-Printer Architecture**: Designed to support all 3D printers compatible with the Creality Nebula Smart Kit (Ender-3 V3 KE, Ender-3 V3 SE, Ender-3 V2, Ender-3 V2 Neo, Ender-3 S1, CR-10 SE, etc.).
 * **RosetteOS AppStore**: An integrated community package ecosystem allowing easy installation and management of extensions, plugins, and utilities.
-* **Multiple Deployment Formats**: Verified reproducible builds packaged for deployment and maintenance:
-  * **Stock OTA (`.img`)**: Flash directly from stock CrealityOS using the touchscreen USB upgrade workflow.
-  * **SWUpdate (`.swu`)**: Reliable, atomic OTA/USB updates for running RosetteOS systems.
-  * **Ingenic Cloner (`.ingenic`)**: Low-level USB unbricking and bare-metal recovery.
 
 ---
 
