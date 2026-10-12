@@ -27,7 +27,7 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 ### 📦 [Getting Started](Installation-Guide)
 * **[Installation Guide](Installation-Guide)** — Step-by-step instructions for flashing RosetteOS via Stock OTA `.img` or Ingenic Cloner.
 * **[First Boot & Setup](First-Boot-and-Setup)** — Connecting to Wi-Fi, accessing the web interface (Mainsail/Fluidd), and first-time configuration.
-* **[Updating Firmware](Updating-Firmware)** — How to safely update your running RosetteOS installation via SWUpdate (`.swu`) or Moonraker.
+* **[Updating Firmware](Updating-Firmware)** — How to safely update your running RosetteOS installation via SWUpdate (`.swu`).
 * **[Recovery & Unbricking](Recovery-and-Unbricking)** — Unbricking a device and restoring factory or RosetteOS firmware via the Ingenic USB Cloner tool.
 
 ### ⚙️ [Hardware & Calibration](Supported-Hardware)
