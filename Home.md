@@ -17,7 +17,7 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
   * **Resonance Testing & Input Shaping**: Onboard SPI ADXL345 accelerometer via Linux host MCU (`[mcu rpi]`), with shaper persistence (`[calibrate_shaper_config]`) and macro shell execution (`[gcode_shell_command]`).
   * **GuppyScreen & Platform Safety**: Dynamic TMC driver management (`[tmcstatus]`, `[guppy_config_helper]`, `[guppy_module_loader]`), macro virtual pins (`[virtual_pins]`), and host API preflight verification (`[nebulaos_compat]`).
 * **GuppyScreen UI**: A high-performance, responsive LVGL-based touchscreen interface tailored for the Nebula Pad display and touch digitizer.
-* **Modular Multi-Printer Architecture**: Designed to support all 3D printers compatible with the Creality Nebula Smart Kit (Ender-3 V3 KE reference baseline, Ender-3 V3 SE, Ender-3 V2, Ender-3 V2 Neo, Ender-3 S1, CR-10 SE, etc.).
+* **Modular Multi-Printer Architecture**: Designed to support all 3D printers compatible with the Creality Nebula Smart Kit (Ender-3 V3 KE, Ender-3 V3 SE, Ender-3 V2, Ender-3 V2 Neo, Ender-3 S1, CR-10 SE, etc.).
 * **RosetteOS AppStore**: An integrated community package ecosystem allowing easy installation and management of extensions, plugins, and utilities.
 
 ---
