@@ -25,10 +25,10 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 ## 🗺️ Documentation Directory
 
 ### 📦 [Getting Started](Installation-Guide)
-* **[Installation Guide](Installation-Guide)** — Step-by-step instructions for flashing RosetteOS via Stock OTA `.img` or Ingenic Cloner.
+* **[Installation Guide](Installation-Guide)** — Step-by-step instructions for installing RosetteOS via Stock USB OTA `.img`.
 * **[First Boot & Setup](First-Boot-and-Setup)** — Connecting to Wi-Fi, accessing the web interface (Mainsail/Fluidd), and first-time configuration.
 * **[Updating Firmware](Updating-Firmware)** — How to safely update your running RosetteOS installation via SWUpdate (`.swu`).
-* **[Recovery & Unbricking](Recovery-and-Unbricking)** — Unbricking a device and restoring factory or RosetteOS firmware via the Ingenic USB Cloner tool.
+* **[Recovery & Unbricking](Recovery-and-Unbricking)** — Disaster recovery, unbricking, and bare-metal flashing via the Ingenic USB Cloner tool.
 
 ### ⚙️ [Hardware & Calibration](Supported-Hardware)
 * **[Supported Hardware](Supported-Hardware)** — Detailed specifications of the Creality Nebula Pad (Ingenic SoC, LCD, touchscreen controller, I/O ports).
