@@ -12,7 +12,7 @@ This guide covers installing **RosetteOS** onto your device for the first time.
 | Method | Best For | Requirements | Disassembly Required? |
 | :--- | :--- | :--- | :--- |
 | **[Method 1: Stock USB OTA (.img)](#method-1-stock-crealityos-usb-ota-update-recommended)** *(Recommended)* | Normal first-time installation from stock CrealityOS | USB Flash Drive | **No** (Zero disassembly) |
-| **[Method 2: Ingenic USB Cloner (.ingenic)](#method-2-ingenic-usb-cloner-bare-metal--unbricking)** | Bare-metal recovery or unbricking a non-booting device | PC + USB-C Cable + Ingenic Cloner | **No** (Button combination) |
+| **[Method 2: Ingenic USB Cloner (.ingenic)](#method-2-ingenic-usb-cloner-bare-metal--unbricking)** | Bare-metal recovery or unbricking a non-booting device (see **[Recovery & Unbricking](Recovery-and-Unbricking)**) | PC + USB-C Cable + Ingenic Cloner | **No** (Button combination) |
 
 ---
 
@@ -80,6 +80,9 @@ Because RosetteOS installs to Slot 2, your factory stock CrealityOS system remai
 ## Method 2: Ingenic USB Cloner (Bare-Metal / Unbricking)
 
 If your device will not boot into stock CrealityOS or has a corrupted partition table, use the **Ingenic USB Cloner** utility over USB in low-level Mask-ROM recovery mode.
+
+> [!TIP]
+> For complete instructions on unbricking, slot restoration, and emergency recovery, see the dedicated **[Recovery & Unbricking](Recovery-and-Unbricking)** guide.
 
 ### 1. Requirements
 
