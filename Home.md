@@ -19,15 +19,19 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 * **GuppyScreen UI**: A high-performance, responsive LVGL-based touchscreen interface tailored for the Nebula Pad display and touch digitizer.
 * **Modular Multi-Printer Architecture**: Designed to support all 3D printers compatible with the Creality Nebula Smart Kit (Ender-3 V3 KE, Ender-3 V3 SE, Ender-3 V2, Ender-3 V2 Neo, Ender-3 S1, CR-10 SE, etc.).
 * **RosetteOS AppStore**: An integrated community package ecosystem allowing easy installation and management of extensions, plugins, and utilities.
+* **Multiple Deployment Formats**: Verified reproducible builds packaged for deployment and maintenance:
+  * **Stock OTA (`.img`)**: Flash directly from stock CrealityOS using the touchscreen USB upgrade workflow.
+  * **SWUpdate (`.swu`)**: Reliable, atomic OTA/USB updates for running RosetteOS systems.
+  * **Ingenic Cloner (`.ingenic`)**: Low-level USB unbricking and bare-metal recovery.
 
 ---
 
 ## 🗺️ Documentation Directory
 
 ### 📦 [Getting Started](Installation-Guide)
-* **[Installation Guide](Installation-Guide)** — Step-by-step instructions for flashing RosetteOS via Stock OTA `.img`, SWUpdate `.swu`, or Ingenic Cloner.
+* **[Installation Guide](Installation-Guide)** — Step-by-step instructions for flashing RosetteOS via Stock OTA `.img` or Ingenic Cloner.
 * **[First Boot & Setup](First-Boot-and-Setup)** — Connecting to Wi-Fi, accessing the web interface (Mainsail/Fluidd), and first-time configuration.
-* **[Updating Firmware](Updating-Firmware)** — How to safely update your running RosetteOS installation.
+* **[Updating Firmware](Updating-Firmware)** — How to safely update your running RosetteOS installation via SWUpdate (`.swu`) or Moonraker.
 * **[Recovery & Unbricking](Recovery-and-Unbricking)** — Unbricking a device and restoring factory or RosetteOS firmware via the Ingenic USB Cloner tool.
 
 ### ⚙️ [Hardware & Calibration](Supported-Hardware)
