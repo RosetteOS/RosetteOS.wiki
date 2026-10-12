@@ -51,7 +51,7 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 
 | Repository | Description |
 | :--- | :--- |
-| **[RosetteOS/RosetteOS](https://github.com/RosetteOS/RosetteOS)** | Main distribution build system, manifests, deployment packaging, and Klipper extras. |
+| **[RosetteOS/RosetteOS](https://github.com/RosetteOS/RosetteOS)** | Main distribution build system, dependency manifests, system configurations/overlays, and deployment packaging. |
 | **[RosetteOS/System](https://github.com/RosetteOS/System)** | Kernel 6.6 tree, Buildroot base, U-Boot, and platform packages. |
 | **[RosetteOS/GuppyScreen](https://github.com/RosetteOS/GuppyScreen)** | Touchscreen UI for the Nebula Pad based on LVGL. |
 | **[RosetteOS/Recovery](https://github.com/RosetteOS/Recovery)** | Ingenic USB Cloner recovery packages and unbricking tools. |
