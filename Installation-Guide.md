@@ -64,21 +64,6 @@ To return to factory stock CrealityOS:
 * You must perform a complete bare-metal restore using the Ingenic USB Cloner tool in Mask-ROM mode with stock firmware recovery packages.
 * See the full instructions in **[Recovery & Unbricking](Recovery-and-Unbricking)**.
 
----
-
-## 4. Troubleshooting
-
-* **"No firmware found" / "No local update available"**:
-  - Ensure the USB drive is formatted as **FAT32** with an **MBR** partition scheme.
-  - Verify the `.img` file is in the root directory of the flash drive.
-  - Confirm the filename strictly matches the expected pattern containing `ota_img_V` (e.g., `NEBULA_ota_img_V1.1.0.34.img`).
-* **"Current version is newest"**:
-  - Creality's updater blocks updates if the version in the filename is lower than or equal to the currently installed version. Always use the newest release package (e.g., version `1.1.0.34` or higher).
-* **"Update Failed" immediately after confirming**:
-  - The USB drive may have filesystem errors. Re-format the USB drive to FAT32 (MBR), re-download the `.img` file, and verify file integrity before re-inserting.
-
----
-
 ## Next Steps
 
 Once your printer boots into RosetteOS:
