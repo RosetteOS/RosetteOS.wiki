@@ -1,6 +1,6 @@
 # Recovery & Unbricking Guide
 
-This guide covers disaster recovery, bare-metal flashing, and unbricking procedures for the **Creality Nebula Pad** and **Ender-3 V3 KE**.
+This guide covers disaster recovery, factory resets, bare-metal flashing, and unbricking procedures for the **Creality Nebula Pad** and **Ender-3 V3 KE**.
 
 > [!IMPORTANT]
 > Installing RosetteOS is a **destructive operation** that replaces the stock operating system and overwrites Creality data. Because stock CrealityOS is overwritten, returning to factory stock firmware requires performing a bare-metal recovery flash using the Ingenic USB Cloner tool as detailed below.
@@ -11,35 +11,123 @@ This guide covers disaster recovery, bare-metal flashing, and unbricking procedu
 
 | Scenario | Recommended Recovery Method |
 | :--- | :--- |
-| **RosetteOS Boots, but Klipper/Moonraker Config is Corrupted** | [Resetting RosetteOS User Configuration](#1-resetting-rosetteos-configuration) |
-| **Device is Bricked / Will Not Boot / Black Screen** | [Ingenic USB Cloner Bare-Metal Flashing](#2-ingenic-usb-cloner-bare-metal-flashing) |
-| **Completely Restore Factory Stock CrealityOS** | [Restoring Factory Stock Firmware](#3-restoring-factory-stock-crealityos) |
+| **Reset to Fresh Factory Defaults (Touchscreen UI)** | [1. GuppyScreen Factory Reset](#1-guppyscreen-factory-reset) |
+| **Reset to Fresh Factory Defaults (SSH / Terminal)** | [2. CLI Factory Reset (`rosetteos-factory-reset`)](#2-cli-factory-reset) |
+| **Emergency Headless Reset (No Screen or Network)** | [3. Emergency USB Factory Reset](#3-emergency-usb-factory-reset) |
+| **Device is Bricked / Will Not Boot / Black Screen** | [4. Ingenic USB Cloner Bare-Metal Flashing](#4-ingenic-usb-cloner-bare-metal-flashing) |
+| **Completely Restore Factory Stock CrealityOS** | [5. Restoring Factory Stock CrealityOS](#5-restoring-factory-stock-crealityos) |
 
 ---
 
-## 1. Resetting RosetteOS Configuration
+## 1. GuppyScreen Factory Reset
 
-If RosetteOS boots up but Klipper or Moonraker encounters errors due to misconfigured files or bad macros, you can reset the software configuration back to clean defaults without reflashing:
+If you want to clear all user configurations, Wi-Fi networks, print history, calibration meshes, and installed apps, you can perform a full factory reset directly from the GuppyScreen touchscreen interface:
 
-1. Connect to the printer via SSH:
-   ```bash
-   ssh root@<printer-ip>
-   ```
-2. User configurations reside in `/usr/data/rosetteos/printer_data/config/`.
-3. Remove the corrupted configuration file and restart the factory seed service to regenerate the default clean configuration:
-   ```bash
-   rm -rf /usr/data/rosetteos/printer_data/config/printer.cfg
-   /etc/init.d/S04rosetteos-factory-seed restart
-   ```
-4. Restart Klipper and Moonraker:
-   ```bash
-   /etc/init.d/S55klipper restart
-   /etc/init.d/S56moonraker restart
-   ```
+### Step-by-Step Instructions
+
+1. On the GuppyScreen home screen, tap the **Settings** icon (gear) in the navigation bar.
+2. Scroll to the bottom of the **System Settings** / **System Info** panel.
+3. Tap the red button labelled **"Factory Reset Printer"**.
+
+### Safety Safeguards
+
+Before presenting the confirmation modal, GuppyScreen checks hardware state:
+* **Print In Progress Safeguard**: If a 3D print is active or paused, the action is blocked with an alert:
+  > *Cannot factory reset printer while a 3D print job is active or paused. Please finish or cancel the print first.*
+* **Thermal Safety Safeguard**: If heaters are actively heating or residual temperatures exceed safe thresholds (hotend > 60°C or heated bed > 55°C), the action is blocked:
+  > *Cannot factory reset printer while heaters are active or cooling. Please turn off heaters and wait for cooldown.*
+
+### Confirmation & Execution
+
+Once the safety guards pass, an alert dialog appears:
+
+```text
+Factory Reset Printer?
+
+This will erase all print files, saved Wi-Fi
+networks, Klipper settings, and calibration.
+Your printer will restart with factory defaults.
+
+This cannot be undone.
+```
+
+* Tap **Cancel** to abort.
+* Tap **Reset Everything** (red button) to execute the reset.
+
+### What the Reset Does
+
+When confirmed, RosetteOS executes the following automated pipeline:
+1. Stops all user-facing services (`guppyscreen`, `klipper`, `moonraker`, `webcam`, `wpa_supplicant`).
+2. Clears external non-volatile configs living outside `/usr/data`:
+   * Wipes the onboard I2C EEPROM Power-Loss Recovery (PLR) journal (`/sys/bus/i2c/devices/2-0050/eeprom`) with zeroes.
+   * Cleans and formats the stock Creality overlay partition (`/dev/mmcblk0p9`) if present.
+   * Re-verifies the active OTA boot marker (`/dev/mmcblk0p1`) to guarantee clean boot into the current RosetteOS system slot.
+   * Clears transient runtime state and Dropbear SSH host keys.
+3. Disables all swap tiers (zram & eMMC swapfile).
+4. Unmounts all active bind mounts and the user data partition (`/usr/data`).
+5. Formats the data partition (`/dev/mmcblk0p10`, ext4 label `userdata`).
+6. Syncs storage and reboots the printer into fresh factory-default RosetteOS first-boot provisioning.
 
 ---
 
-## 2. Ingenic USB Cloner (Bare-Metal Flashing)
+## 2. CLI Factory Reset
+
+For users logged into the printer via SSH or serial console, RosetteOS provides the `rosetteos-factory-reset` utility:
+
+```bash
+ssh root@<printer-ip>
+rosetteos-factory-reset
+```
+
+### Options & Flags
+
+| Flag | Description |
+| :--- | :--- |
+| `-h`, `--help` | Show usage options and descriptions. |
+| `-y`, `--yes`, `--confirm` | Run non-interactively without prompt (required in non-interactive shell scripts). |
+| `-f`, `--force` | Bypass active print and thermal safety guards (e.g. if recovering from a failed thermistor). |
+
+### Examples
+
+* **Interactive Reset**:
+  ```bash
+  rosetteos-factory-reset
+  # Prompts: Are you sure you want to proceed? [y/N]:
+  ```
+* **Non-Interactive Automated Reset**:
+  ```bash
+  rosetteos-factory-reset --confirm
+  ```
+* **Emergency Forced Reset (Ignoring Thermals/Printing)**:
+  ```bash
+  rosetteos-factory-reset --confirm --force
+  ```
+
+---
+
+## 3. Emergency USB Factory Reset
+
+If the touchscreen is unresponsive or black, Wi-Fi credentials have changed, and SSH is not accessible, you can perform a headless factory reset using a USB flash drive:
+
+1. Format any standard USB flash drive as **FAT32** on your computer.
+2. In the root directory of the USB drive, create an empty file named exactly:
+   ```text
+   emergency_factory_reset
+   ```
+   *(On Windows, ensure file extensions are visible so it is not saved as `emergency_factory_reset.txt`).*
+3. Safely eject the USB drive from your computer.
+4. Plug the USB drive into one of the USB ports on the Nebula Pad or printer.
+5. Power on or reboot the printer.
+6. During early boot initialization (`rcS`), the factory reset service automatically:
+   * Detects the flag file.
+   * Renames the flag to `emergency_factory_reset.old` so it does not trigger repeatedly.
+   * Unmounts the USB drive safely.
+   * Executes the full factory reset and reboots into virgin first-boot state.
+7. Once the printer restarts with the initial setup screen, you can unplug the USB drive.
+
+---
+
+## 4. Ingenic USB Cloner (Bare-Metal Flashing)
 
 If the device will not boot at all (black screen, boot loop, or corrupted U-Boot/eMMC partition table), you can flash RosetteOS directly to bare metal using the **Ingenic USB Cloner** utility over USB in low-level **Mask-ROM recovery mode**.
 
@@ -73,17 +161,17 @@ The Ingenic X2000 SoC features a hardware-level Mask-ROM bootloader that execute
 ### Step 2: Flashing with Ingenic USB Cloner
 
 1. Open the **Ingenic USB Cloner** application on your PC.
-2. Load the RosetteOS `.ingenic` recovery package (`Ender-3_V3_KE_1.1.0.12-<tag>.ingenic`).
+2. Load the RosetteOS `.ingenic` recovery package (`RosetteOS-<version>.ingenic` or `Ender-3_V3_KE_1.1.0.12-<tag>.ingenic`).
 3. Click **Start / Download** in the Cloner utility.
-4. The tool will initialize the DDR memory, repartition the eMMC storage, and flash the bootloader, kernel, and root filesystem images.
+4. The tool will initialize the DDR memory, repartition the eMMC storage, and flash the bootloader (including the custom RosetteOS `zero.bin` boot logo), kernel, and root filesystem images.
 5. Once the progress bar reaches **100% (Complete)**:
    - Disconnect the USB-C cable.
    - Power cycle the printer.
-6. The Nebula Pad will boot into RosetteOS.
+6. The Nebula Pad will boot cleanly into RosetteOS.
 
 ---
 
-## 3. Restoring Factory Stock CrealityOS
+## 5. Restoring Factory Stock CrealityOS
 
 Because installing RosetteOS overwrites stock Creality data, returning to factory stock firmware requires reflashing the factory firmware images:
 
