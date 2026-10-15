@@ -47,7 +47,7 @@ If the device will not boot at all (black screen, boot loop, or corrupted U-Boot
 
 * Windows or Linux PC with the **Ingenic USB Cloner** tool installed.
 * USB-C data cable connected from your PC to the Nebula Pad's side USB-C port.
-* The RosetteOS recovery package (`.ingenic`) from the [RosetteOS Recovery Releases](https://github.com/RosetteOS/Recovery/releases).
+* The RosetteOS recovery package (`.ingenic`) from the [RosetteOS Releases](https://github.com/RosetteOS/RosetteOS/releases).
 
 ---
 
