@@ -9,7 +9,7 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 ## 🚀 Key Highlights
 
 * **Modern Linux 6.6 Kernel**: Upgrades the Ingenic SoC from outdated vendor kernels to a modern mainline Linux 6.6 LTS kernel.
-* **Hardware Integration Extensions**: Incorporates host-side hardware extensions for the Nebula Pad and supported printers:
+* **Hardware Integration Extensions (NebulaOS Project by Coreflake1)**: Incorporates the robust host-side hardware extensions and Klipper modules developed by **Coreflake1** as part of the **[NebulaOS Project](https://github.com/coreflake1/NebulaOS-klipper-extensions)** to deliver full hardware capability and parity for the Nebula Pad and supported printers:
   * **Auto Z-Offset & Loadcell Probing**: Uses `[nebulaos_z_offset_probe]` (Avia HX711 24-bit ADC strain-gauge loadcell) and `[z_compensate]` to calibrate optical-vs-physical contact delta, paired with silicone wiper pad cleaning (`[nozzle_clear]`) and dual-probe coordination (`[nebulaos_probe_pair]`).
   * **Dedicated Bed Mesh Levelling**: Upstream CR-Touch / BLTouch (`[bltouch]`) provides standard Z homing and 9×9 bicubic bed mesh levelling (`[bed_mesh]`), with adaptive meshing support.
   * **Hardware-Backed Power-Loss Recovery**: `[nebulaos_power_loss_recovery]` and `[nebulaos_plr_journal]`, backed directly by Linux 6.6's in-tree `at24` / `nvmem` kernel driver writing to onboard I2C EEPROM (`/sys/bus/i2c/devices/2-0050/eeprom`).
@@ -55,3 +55,13 @@ RosetteOS completely replaces proprietary vendor firmware and binary blobs with 
 | **[RosetteOS/System](https://github.com/RosetteOS/System)** | Kernel 6.6 tree, Buildroot base, U-Boot, and platform packages. |
 | **[RosetteOS/GuppyScreen](https://github.com/RosetteOS/GuppyScreen)** | Touchscreen UI for the Nebula Pad based on LVGL. |
 | **[RosetteOS/AppStore](https://github.com/RosetteOS/AppStore)** | RosetteOS package manager repository and app catalog. |
+
+---
+
+## 🙏 Upstream Credits & Attribution
+
+RosetteOS is built on the shoulders of giants and open-source contributors:
+* **[NebulaOS Project](https://github.com/coreflake1)** by **Coreflake1**: Author and maintainer of the indispensable **[NebulaOS-klipper-extensions](https://github.com/coreflake1/NebulaOS-klipper-extensions)** and **[NebulaOS-klipper-mcu](https://github.com/coreflake1/NebulaOS-klipper-mcu)** repositories, providing the loadcell probe calibration (`[nebulaos_z_offset_probe]`, `[z_compensate]`), hardware-backed power loss recovery (`[nebulaos_power_loss_recovery]`, `[nebulaos_plr_journal]`), MCU temperature monitoring (`[nebulaos_temperature_mcu]`), nozzle cleaning routines (`[nozzle_clear]`), and GD32F303 MCU build pipeline.
+* **[Open Klipper Edition (OKE) / System](https://github.com/RosetteOS/System)**: Modern Linux 6.6 kernel port, Buildroot base, and U-Boot initialization for Ingenic X2000 hardware.
+* **[GuppyScreen](https://github.com/RosetteOS/GuppyScreen)**: Responsive LVGL touchscreen interface originally created by ballas-george.
+* **[Klipper](https://github.com/Klipper3d/klipper)** & **[Moonraker](https://github.com/Arksine/moonraker)**: Upstream 3D printer firmware and control API.
